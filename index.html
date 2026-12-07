@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DETECTIVE 404 — Case 001</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #f4f0ff;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(ellipse at top, #30204e, #100d19 65%);
+    }
+    main { width: min(900px, 92%); margin: 38px auto; }
+    .tag { color: #c6a5ff; letter-spacing: 3px; font-size: 12px; }
+    h1 { margin-bottom: 6px; }
+    .intro { color: #c5bfd0; line-height: 1.5; }
+    .panel {
+      margin-top: 22px; padding: 22px; border: 1px solid #594579;
+      border-radius: 14px; background: #1b1628dd;
+      box-shadow: 0 12px 40px #0005;
+    }
+    h2 { margin-top: 0; }
+    .clues { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .clue {
+      padding: 14px; border-radius: 10px; background: #29213a;
+      border: 1px solid #403456; color: #eee7ff;
+    }
+    .clue strong { display: block; margin-bottom: 6px; color: #d7baff; }
+    label { display: block; margin: 20px 0 8px; }
+    input {
+      width: 100%; padding: 13px; border: 1px solid #66518a;
+      border-radius: 8px; background: #100d19; color: white; font-size: 16px;
+    }
+    button {
+      margin-top: 12px; padding: 12px 18px; border: 0; border-radius: 8px;
+      background: #a879ff; color: #160d25; font-weight: bold; cursor: pointer;
+    }
+    button:hover { background: #c29fff; }
+    #result { min-height: 24px; margin-top: 14px; font-weight: bold; }
+    .hint { color: #bdb3ce; font-size: 14px; }
+    footer { margin: 18px 2px; color: #8f879d; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tag">DETECTIVE 404 · CASE FILE 001</div>
+    <h1>The Locked Office</h1>
+    <p class="intro">A valuable key vanished from a locked office. Read the clues, work out the three-digit code, and open the case file.</p>
+
+    <section class="panel">
+      <h2>Evidence collected</h2>
+      <div class="clues">
+        <div class="clue"><strong>Clue 1</strong>The code has three different digits.</div>
+        <div class="clue"><strong>Clue 2</strong>The first digit is twice the last digit.</div>
+        <div class="clue"><strong>Clue 3</strong>The middle digit is the sum of the other two.</div>
+      </div>
+
+      <label for="answer">Enter the three-digit code:</label>
+      <input id="answer" inputmode="numeric" maxlength="3" placeholder="Your answer">
+      <button id="check">Submit evidence</button>
+      <div id="result" aria-live="polite"></div>
+      <p class="hint">Need a hint? The digits add up to 12.</p>
+    </section>
+
+    <footer id="status">Case progress: 0 of 1 solved</footer>
+  </main>
+
+  <script>
+    const answer = document.getElementById("answer");
+    const result = document.getElementById("result");
+    const status = document.getElementById("status");
+
+    document.getElementById("check").addEventListener("click", () => {
+      if (answer.value.trim() === "633") {
+        result.textContent = "Case solved! The key was hidden in the desk.";
+        result.style.color = "#8df0b0";
+        status.textContent = "Case progress: 1 of 1 solved · Rank: Junior Detective";
+      } else {
+        result.textContent = "That code didn't work. Recheck the clues and try again.";
+        result.style.color = "#ff9b9b";
+      }
+    });
+
+    answer.addEventListener("keydown", event => {
+      if (event.key === "Enter") document.getElementById("check").click();
+    });
+  </script>
+</body>
+</html>
